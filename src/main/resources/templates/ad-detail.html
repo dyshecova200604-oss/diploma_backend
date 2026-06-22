@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title th:text="${ad.title} + ' — Доска объявлений'">Объявление</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+
+<div class="container" style="padding-top: 1.5rem;">
+    <div class="ad-detail-wrap">
+
+        <div th:if="${infoMessage}" class="alert alert-success" th:text="${infoMessage}"></div>
+        <div th:if="${errorMessage}" class="alert alert-danger"  th:text="${errorMessage}"></div>
+
+        <!-- Основная карточка -->
+        <div class="detail-card mb-4">
+            <img th:if="${ad.image}" th:src="@{${ad.image}}" class="ad-detail-img" alt="Фото объявления"/>
+            <div th:unless="${ad.image}" class="ad-no-img" style="height:280px;">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                нет фото
+            </div>
+
+            <div class="p-4">
+                <div class="d-flex justify-content-between align-items-start gap-3 mb-2">
+                    <h2 class="fw-700 mb-0" th:text="${ad.title}">Название</h2>
+                    <div th:if="${canEdit}" class="d-flex gap-2 flex-shrink-0">
+                        <a class="btn btn-sm btn-outline-secondary"
+                           th:href="@{'/app/ads/' + ${ad.pk} + '/edit'}">Редактировать</a>
+                        <form th:action="@{'/app/ads/' + ${ad.pk} + '/delete'}" method="post" class="d-inline"
+                              onsubmit="return confirm('Удалить объявление?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="detail-price mb-3" th:text="${ad.price} + ' ₽'">Цена</div>
+
+                <p class="mb-3" th:text="${ad.description}">Описание</p>
+
+                <div class="detail-meta">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+                        <span>Автор: <strong th:text="${ad.authorFirstName} + ' ' + ${ad.authorLastName}">Имя</strong></span>
+                    </div>
+                    <div th:if="${canEdit}" class="d-flex flex-wrap gap-3 mt-1">
+                        <span>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>
+                            <span th:text="${ad.email}"></span>
+                        </span>
+                        <span>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 013.09 4.18 2 2 0 015.08 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L9.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                            <span th:text="${ad.phone}"></span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Комментарии -->
+        <h4 class="section-heading">Комментарии</h4>
+
+        <div th:unless="${authenticated}" class="alert alert-info">
+            <a th:href="@{/app/login}">Войдите</a>, чтобы увидеть и оставить комментарии.
+        </div>
+
+        <div th:if="${authenticated}">
+            <div th:if="${#lists.isEmpty(comments)}" class="empty-state" style="padding: 1.5rem 0;">
+                <p class="mb-0">Пока нет комментариев — будьте первым!</p>
+            </div>
+
+            <div th:each="comment : ${comments}" class="comment-card card mb-2">
+                <div class="card-body py-3">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <div class="d-flex align-items-center gap-2">
+                            <strong th:text="${comment.authorFirstName}">Автор</strong>
+                            <small class="text-muted" th:text="${commentDates[comment.pk]}">дата</small>
+                        </div>
+                        <div th:if="${comment.author == currentUserId or isAdmin}">
+                            <form th:action="@{'/app/ads/' + ${ad.pk} + '/comments/' + ${comment.pk} + '/delete'}"
+                                  method="post" class="d-inline"
+                                  onsubmit="return confirm('Удалить комментарий?');">
+                                <button type="submit" class="btn btn-sm btn-link text-danger p-0">Удалить</button>
+                            </form>
+                        </div>
+                    </div>
+                    <p class="mb-1" th:text="${comment.text}">Текст</p>
+                    <details th:if="${comment.author == currentUserId or isAdmin}">
+                        <summary class="text-primary small" style="cursor:pointer;">Редактировать</summary>
+                        <form th:action="@{'/app/ads/' + ${ad.pk} + '/comments/' + ${comment.pk} + '/edit'}"
+                              method="post" class="mt-2">
+                            <textarea name="text" class="form-control form-control-sm mb-2"
+                                      rows="2" minlength="8" maxlength="64" required
+                                      th:text="${comment.text}"></textarea>
+                            <button type="submit" class="btn btn-sm btn-primary">Сохранить</button>
+                        </form>
+                    </details>
+                </div>
+            </div>
+
+            <!-- Форма нового комментария -->
+            <div class="detail-card p-3 mt-3">
+                <form th:action="@{'/app/ads/' + ${ad.pk} + '/comments'}" method="post">
+                    <textarea name="text" class="form-control mb-2" rows="2"
+                              placeholder="Ваш комментарий (8–64 символа)"
+                              minlength="8" maxlength="64" required></textarea>
+                    <button type="submit" class="btn btn-primary">Отправить</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

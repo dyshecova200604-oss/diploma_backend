@@ -1,0 +1,54 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ads-board-backend
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ads_board
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      # Схему создаёт и поддерживает Liquibase, Hibernate её не трогает
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+    open-in-view: false
+    show-sql: false
+
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yml
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  thymeleaf:
+    cache: false
+    encoding: UTF-8
+
+# Каталог на диске, куда сохраняются загруженные картинки (объявлений и аватаров)
+app:
+  images:
+    dir: ./images
+
+logging:
+  level:
+    ru.skypro.homework: DEBUG
+    org.springframework.security: INFO
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /api-docs
