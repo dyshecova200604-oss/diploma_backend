@@ -1,11 +1,6 @@
 package ru.skypro.homework.service;
 
 import org.springframework.web.multipart.MultipartFile;
-
-/**
- * Сервис хранения и чтения картинок (объявлений и аватаров пользователей)
- * на файловой системе сервера.
- */
 public interface ImageService {
 
     /**

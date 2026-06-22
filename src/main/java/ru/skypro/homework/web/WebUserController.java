@@ -11,10 +11,6 @@ import ru.skypro.homework.dto.UpdateUser;
 import ru.skypro.homework.exception.IncorrectPasswordException;
 import ru.skypro.homework.service.UserService;
 
-/**
- * Веб-страница профиля текущего пользователя: просмотр и обновление данных,
- * смена пароля, загрузка аватара. Доступна только авторизованным пользователям.
- */
 @Controller
 @RequestMapping("/app/profile")
 @RequiredArgsConstructor

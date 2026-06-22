@@ -14,7 +14,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Login {
-
     @NotNull
     @Size(min = 4, max = 32)
     private String username;

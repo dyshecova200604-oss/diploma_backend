@@ -13,7 +13,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Ad {
-
     /**
      * Идентификатор автора объявления.
      */

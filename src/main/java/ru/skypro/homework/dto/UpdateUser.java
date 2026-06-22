@@ -15,7 +15,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class UpdateUser {
-
     @NotNull
     @Size(min = 2, max = 16)
     private String firstName;

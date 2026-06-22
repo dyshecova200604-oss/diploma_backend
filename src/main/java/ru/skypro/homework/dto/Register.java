@@ -16,7 +16,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Register {
-
     @NotNull
     @Size(min = 4, max = 32)
     @Email

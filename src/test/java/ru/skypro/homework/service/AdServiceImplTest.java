@@ -25,11 +25,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
-/**
- * Тесты сервиса объявлений: {@link AdServiceImpl}.
- * Главный фокус — корректная работа системы доступов (владелец / администратор)
- * и то, что в "моих объявлениях" не отображаются чужие объявления.
- */
+
 @ExtendWith(MockitoExtension.class)
 class AdServiceImplTest {
 

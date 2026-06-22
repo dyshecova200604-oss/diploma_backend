@@ -5,7 +5,6 @@ import io.swagger.v3.oas.models.info.Info;
 import io.swagger.v3.oas.models.security.SecurityScheme;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
 /**
  * Конфигурация Swagger UI / OpenAPI документации.
  * Спецификация доступна по адресу {@code /swagger-ui.html}, JSON — по {@code /api-docs}.

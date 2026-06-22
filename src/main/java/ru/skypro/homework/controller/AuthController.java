@@ -17,7 +17,6 @@ import ru.skypro.homework.service.AuthService;
 @RequiredArgsConstructor
 @CrossOrigin(value = {"http://localhost:3000", "http://localhost:3001"})
 public class AuthController {
-
     private final AuthService authService;
 
     public AuthController(AuthService authService) {

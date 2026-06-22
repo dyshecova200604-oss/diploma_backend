@@ -23,7 +23,6 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
-
 /**
  * Тесты сервиса комментариев: {@link CommentServiceImpl}.
  * Главный фокус — нельзя редактировать/удалять чужой комментарий, не будучи администратором.

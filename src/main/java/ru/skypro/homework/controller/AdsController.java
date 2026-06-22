@@ -28,7 +28,6 @@ import ru.skypro.homework.service.AdService;
 public class AdsController {
 
     private final AdService adService;
-
     public AdsController(AdService adService) {
         this.adService = adService;
     }

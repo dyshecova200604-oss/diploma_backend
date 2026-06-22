@@ -14,7 +14,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class CreateOrUpdateComment {
-
     @NotNull
     @Size(min = 8, max = 64)
     private String text;
