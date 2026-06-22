@@ -21,7 +21,6 @@ import ru.skypro.homework.service.CommentService;
 @RequiredArgsConstructor
 @CrossOrigin(value = {"http://localhost:3000", "http://localhost:3001"})
 public class CommentController {
-
     private final CommentService commentService;
 
     public CommentController(CommentService commentService) {

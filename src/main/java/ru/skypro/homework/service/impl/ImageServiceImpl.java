@@ -26,7 +26,6 @@ import java.util.UUID;
 @Service
 @Slf4j
 public class ImageServiceImpl implements ImageService {
-
     private final Path imagesDir;
     private static final String URL_PREFIX = "/images/";
 

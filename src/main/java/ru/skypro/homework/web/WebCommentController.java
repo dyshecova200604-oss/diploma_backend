@@ -10,13 +10,6 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import ru.skypro.homework.dto.CreateOrUpdateComment;
 import ru.skypro.homework.exception.ForbiddenAccessException;
 import ru.skypro.homework.service.CommentService;
-
-/**
- * Обработка форм добавления, редактирования и удаления комментариев со страницы
- * карточки объявления. Все методы доступны только авторизованным пользователям
- * (это обеспечивается правилами в {@code SecurityConfig}); владение конкретным
- * комментарием дополнительно проверяет сервисный слой.
- */
 @Controller
 @RequestMapping("/app/ads/{adId}/comments")
 @RequiredArgsConstructor

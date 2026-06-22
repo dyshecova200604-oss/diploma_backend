@@ -33,7 +33,6 @@ public class SecurityConfig<PasswordEncoder> {
             "/swagger-ui/**", "/swagger-ui.html", "/api-docs/**", "/v3/api-docs/**",
             "/images/**"
     };
-
     private static final String[] PUBLIC_WEB_PATHS = {
             "/app/login", "/app/register",
             "/css/**", "/js/**", "/webjars/**"

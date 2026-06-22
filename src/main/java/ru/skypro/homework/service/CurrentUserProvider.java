@@ -9,10 +9,6 @@ import ru.skypro.homework.repository.UserRepository;
 
 import java.util.Optional;
 
-/**
- * Вспомогательный компонент для получения сущности текущего авторизованного
- * пользователя и проверки его прав на изменение чужих ресурсов.
- */
 @Component
 @RequiredArgsConstructor
 public class CurrentUserProvider {

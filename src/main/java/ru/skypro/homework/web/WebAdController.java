@@ -25,11 +25,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Веб-страницы объявлений: список (без авторизации), карточка объявления
- * (без авторизации, комментарии видны только авторизованным), создание,
- * редактирование и удаление (только автор объявления либо администратор).
- */
 @Controller
 @RequestMapping("/app")
 @RequiredArgsConstructor

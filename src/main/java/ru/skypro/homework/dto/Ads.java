@@ -15,7 +15,6 @@ import java.util.Map;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Ads {
-
     private Integer count;
 
     private List<Ad> results;

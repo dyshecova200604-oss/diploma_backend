@@ -30,7 +30,6 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class AdServiceImpl implements AdService {
-
     private final AdRepository adRepository;
     private final AdMapper adMapper;
     private final CurrentUserProvider currentUserProvider;

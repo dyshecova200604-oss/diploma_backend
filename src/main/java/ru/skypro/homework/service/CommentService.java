@@ -3,7 +3,6 @@ package ru.skypro.homework.service;
 import ru.skypro.homework.dto.Comment;
 import ru.skypro.homework.dto.Comments;
 import ru.skypro.homework.dto.CreateOrUpdateComment;
-
 /**
  * Сервис работы с комментариями к объявлениям: получение, создание, редактирование, удаление.
  */

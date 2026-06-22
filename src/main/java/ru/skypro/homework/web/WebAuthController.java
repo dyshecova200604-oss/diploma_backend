@@ -10,12 +10,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import ru.skypro.homework.dto.Register;
 import ru.skypro.homework.dto.Role;
 import ru.skypro.homework.service.AuthService;
-
-/**
- * Веб-страницы логина и регистрации. Сама проверка логина/пароля при входе
- * выполняется Spring Security (форма логина настроена в {@code SecurityConfig}),
- * этот контроллер только показывает HTML-страницы и обрабатывает регистрацию.
- */
 @Controller
 @RequiredArgsConstructor
 public class WebAuthController {

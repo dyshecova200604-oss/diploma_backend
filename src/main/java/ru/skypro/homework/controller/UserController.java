@@ -21,7 +21,6 @@ import ru.skypro.homework.service.UserService;
 @RequiredArgsConstructor
 @CrossOrigin(value = {"http://localhost:3000", "http://localhost:3001"})
 public class UserController {
-
     private final UserService userService;
 
     public UserController(UserService userService) {

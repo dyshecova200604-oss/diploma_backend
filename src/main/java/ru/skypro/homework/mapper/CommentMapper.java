@@ -4,7 +4,6 @@ import org.springframework.stereotype.Component;
 import ru.skypro.homework.dto.Comment;
 import ru.skypro.homework.dto.CreateOrUpdateComment;
 import ru.skypro.homework.entity.CommentEntity;
-
 /**
  * Преобразует {@link CommentEntity} в DTO ({@link Comment}) и обратно.
  */
