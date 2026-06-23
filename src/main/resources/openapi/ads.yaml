@@ -1,0 +1,607 @@
+openapi: 3.0.1
+info:
+  title: Доска объявлений
+  description: API дипломного проекта "Доска объявлений"
+  version: '1.0'
+servers:
+  - url: http://localhost:8080
+tags:
+  - name: Авторизация
+    description: Регистрация и авторизация пользователей
+  - name: Объявления
+    description: Добавление, удаление, изменение и получение объявлений
+  - name: Комментарии
+    description: Добавление, удаление, изменение и получение комментариев
+  - name: Пользователи
+    description: Получение и изменение данных пользователей
+
+paths:
+  /login:
+    post:
+      operationId: login
+      tags: [Авторизация]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+      responses:
+        '200':
+          description: OK
+        '401':
+          description: Unauthorized
+
+  /register:
+    post:
+      operationId: register
+      tags: [Авторизация]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Register'
+      responses:
+        '201':
+          description: Created
+        '400':
+          description: Bad Request
+
+  /ads:
+    get:
+      operationId: getAllAds
+      tags: [Объявления]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ads'
+    post:
+      operationId: addAd
+      tags: [Объявления]
+      security:
+        - basicAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                properties:
+                  $ref: '#/components/schemas/CreateOrUpdateAd'
+                image:
+                  type: string
+                  format: binary
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ad'
+        '401':
+          description: Unauthorized
+
+  /ads/me:
+    get:
+      operationId: getAdsMe
+      tags: [Объявления]
+      security:
+        - basicAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ads'
+        '401':
+          description: Unauthorized
+
+  /ads/{id}:
+    get:
+      operationId: getAds
+      tags: [Объявления]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExtendedAd'
+        '404':
+          description: Not Found
+    patch:
+      operationId: updateAds
+      tags: [Объявления]
+      security:
+        - basicAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOrUpdateAd'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ad'
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+    delete:
+      operationId: removeAd
+      tags: [Объявления]
+      security:
+        - basicAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '204':
+          description: No Content
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+
+  /ads/{id}/image:
+    patch:
+      operationId: updateImage
+      tags: [Объявления]
+      security:
+        - basicAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                image:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: OK
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+
+  /ads/{id}/comments:
+    get:
+      operationId: getComments
+      tags: [Комментарии]
+      security:
+        - basicAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Comments'
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not Found
+    post:
+      operationId: addComment
+      tags: [Комментарии]
+      security:
+        - basicAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOrUpdateComment'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Comment'
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not Found
+
+  /ads/{id}/comments/{commentId}:
+    delete:
+      operationId: deleteComment
+      tags: [Комментарии]
+      security:
+        - basicAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: commentId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '204':
+          description: No Content
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+    patch:
+      operationId: updateComment
+      tags: [Комментарии]
+      security:
+        - basicAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: commentId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOrUpdateComment'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Comment'
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+
+  /users/set_password:
+    post:
+      operationId: setPassword
+      tags: [Пользователи]
+      security:
+        - basicAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewPassword'
+      responses:
+        '200':
+          description: OK
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden (текущий пароль указан неверно)
+
+  /users/me:
+    get:
+      operationId: getUser
+      tags: [Пользователи]
+      security:
+        - basicAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '401':
+          description: Unauthorized
+    patch:
+      operationId: updateUser
+      tags: [Пользователи]
+      security:
+        - basicAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateUser'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateUser'
+        '401':
+          description: Unauthorized
+
+  /users/me/image:
+    patch:
+      operationId: updateUserImage
+      tags: [Пользователи]
+      security:
+        - basicAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                image:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: OK
+        '401':
+          description: Unauthorized
+
+components:
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+
+  schemas:
+    Role:
+      type: string
+      enum: [USER, ADMIN]
+
+    Login:
+      type: object
+      properties:
+        username:
+          type: string
+          minLength: 4
+          maxLength: 32
+        password:
+          type: string
+          minLength: 8
+          maxLength: 16
+
+    Register:
+      type: object
+      properties:
+        username:
+          type: string
+          format: email
+          minLength: 4
+          maxLength: 32
+        password:
+          type: string
+          minLength: 8
+          maxLength: 16
+        firstName:
+          type: string
+          minLength: 2
+          maxLength: 16
+        lastName:
+          type: string
+          minLength: 2
+          maxLength: 16
+        phone:
+          type: string
+          pattern: '^\+7\(\d{3}\)\d{3}-\d{2}-\d{2}$'
+        role:
+          $ref: '#/components/schemas/Role'
+
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        email:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        phone:
+          type: string
+        role:
+          $ref: '#/components/schemas/Role'
+        image:
+          type: string
+          nullable: true
+
+    UpdateUser:
+      type: object
+      properties:
+        firstName:
+          type: string
+          minLength: 2
+          maxLength: 16
+        lastName:
+          type: string
+          minLength: 2
+          maxLength: 16
+        phone:
+          type: string
+          pattern: '^\+7\(\d{3}\)\d{3}-\d{2}-\d{2}$'
+
+    NewPassword:
+      type: object
+      properties:
+        currentPassword:
+          type: string
+          minLength: 8
+          maxLength: 16
+        newPassword:
+          type: string
+          minLength: 8
+          maxLength: 16
+
+    Ad:
+      type: object
+      properties:
+        author:
+          type: integer
+          description: id автора объявления
+        image:
+          type: string
+          nullable: true
+        pk:
+          type: integer
+          description: id объявления
+        price:
+          type: integer
+        title:
+          type: string
+
+    Ads:
+      type: object
+      properties:
+        count:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Ad'
+
+    CreateOrUpdateAd:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 4
+          maxLength: 32
+        price:
+          type: integer
+          minimum: 0
+          maximum: 10000000
+        description:
+          type: string
+          minLength: 8
+          maxLength: 64
+
+    ExtendedAd:
+      type: object
+      properties:
+        pk:
+          type: integer
+        authorFirstName:
+          type: string
+        authorLastName:
+          type: string
+        description:
+          type: string
+        email:
+          type: string
+        image:
+          type: string
+          nullable: true
+        phone:
+          type: string
+        price:
+          type: integer
+        title:
+          type: string
+
+    Comment:
+      type: object
+      properties:
+        author:
+          type: integer
+          description: id автора комментария
+        authorImage:
+          type: string
+          nullable: true
+        authorFirstName:
+          type: string
+        createdAt:
+          type: integer
+          format: int64
+          description: дата создания комментария в миллисекундах с начала эпохи (epoch millis)
+        pk:
+          type: integer
+          description: id комментария
+        text:
+          type: string
+
+    Comments:
+      type: object
+      properties:
+        count:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Comment'
+
+    CreateOrUpdateComment:
+      type: object
+      properties:
+        text:
+          type: string
+          minLength: 8
+          maxLength: 64

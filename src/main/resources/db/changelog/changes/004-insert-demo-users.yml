@@ -1,0 +1,47 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-insert-demo-users
+      author: diploma
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: email
+                  value: admin@board.ru
+              - column:
+                  name: password
+                  value: "$2b$10$WGEgo2fBRF8D4FSArjN8EeMsU.Odr7Gd0znaWrGWXqYlI0hzD5EeG"
+              - column:
+                  name: first_name
+                  value: Admin
+              - column:
+                  name: last_name
+                  value: Adminov
+              - column:
+                  name: phone
+                  value: "+7(900)000-00-01"
+              - column:
+                  name: role
+                  value: ADMIN
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: email
+                  value: user@board.ru
+              - column:
+                  name: password
+                  value: "$2b$10$BV7OuzQtGMWokrP9oKIl7ue5hVKTy/tOFddRiwyoTA3bBFNf9w/B."
+              - column:
+                  name: first_name
+                  value: Ivan
+              - column:
+                  name: last_name
+                  value: Ivanov
+              - column:
+                  name: phone
+                  value: "+7(900)000-00-02"
+              - column:
+                  name: role
+                  value: USER
