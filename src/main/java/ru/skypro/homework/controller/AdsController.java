@@ -26,7 +26,6 @@ import ru.skypro.homework.service.AdService;
 @RequiredArgsConstructor
 @CrossOrigin(value = {"http://localhost:3000", "http://localhost:3001"})
 public class AdsController {
-
     private final AdService adService;
 
     /**

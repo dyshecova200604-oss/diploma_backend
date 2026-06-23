@@ -1,5 +1,4 @@
 package ru.skypro.homework.exception;
-
 /**
  * Бросается при попытке зарегистрировать пользователя с email,
  * который уже занят. Обрабатывается в {@link GlobalExceptionHandler}

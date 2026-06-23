@@ -1,5 +1,4 @@
 package ru.skypro.homework.exception;
-
 /**
  * Бросается при смене пароля, если переданный текущий пароль не совпадает
  * с паролем пользователя в базе. Обрабатывается в {@link GlobalExceptionHandler}

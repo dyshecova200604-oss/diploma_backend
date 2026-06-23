@@ -7,7 +7,6 @@ import ru.skypro.homework.dto.Register;
  * Сервис регистрации и авторизации пользователей.
  */
 public interface AuthService {
-
     /**
      * Проверяет переданные логин/пароль.
      *

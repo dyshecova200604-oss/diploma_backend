@@ -1,5 +1,4 @@
 package ru.skypro.homework.entity;
-
 /**
  * Роль пользователя в системе.
  * <p>

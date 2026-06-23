@@ -17,7 +17,6 @@ import ru.skypro.homework.repository.UserRepository;
 @Service
 @RequiredArgsConstructor
 public class MyUserDetailsService implements UserDetailsService {
-
     private final UserRepository userRepository;
 
     @Override

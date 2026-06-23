@@ -5,7 +5,6 @@ REST API (полностью по OpenAPI-спецификации) **и** со�
 веб-интерфейс на сервере (Thymeleaf) — отдельный фронтенд не нужен.
 
 ## Используемые технологии и библиотеки
-
 - **Java 17**
 - **Spring Boot 3.2** (`spring-boot-starter-web`, `spring-boot-starter-data-jpa`, `spring-boot-starter-security`, `spring-boot-starter-validation`, `spring-boot-starter-thymeleaf`)
 - **Thymeleaf** + `thymeleaf-extras-springsecurity6` — серверный рендеринг HTML-страниц с учётом ролей (`sec:authorize`)

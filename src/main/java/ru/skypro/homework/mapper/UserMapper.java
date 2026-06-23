@@ -6,7 +6,6 @@ import ru.skypro.homework.dto.UpdateUser;
 import ru.skypro.homework.dto.User;
 import ru.skypro.homework.entity.Role;
 import ru.skypro.homework.entity.UserEntity;
-
 /**
  * Преобразует {@link UserEntity} в DTO ({@link User}) и обратно.
  */

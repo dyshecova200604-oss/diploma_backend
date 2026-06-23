@@ -104,7 +104,6 @@ public class AdServiceImpl implements AdService {
     private AdEntity findAdOrThrow(Long id) {
         return adRepository.findById(id).orElseThrow(() -> new AdNotFoundException(id));
     }
-
     private void checkOwnerOrAdmin(Long authorId) {
         if (!currentUserProvider.isOwnerOrAdmin(authorId)) {
             throw new ForbiddenAccessException();

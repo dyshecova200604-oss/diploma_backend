@@ -16,7 +16,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class CreateOrUpdateAd {
-
     @NotNull
     @Size(min = 4, max = 32)
     private String title;

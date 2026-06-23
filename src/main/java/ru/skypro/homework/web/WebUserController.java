@@ -19,7 +19,6 @@ import ru.skypro.homework.service.UserService;
 @RequestMapping("/app/profile")
 @RequiredArgsConstructor
 public class WebUserController {
-
     private final UserService userService;
 
     @GetMapping

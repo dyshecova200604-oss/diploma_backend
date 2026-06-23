@@ -12,7 +12,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ExtendedAd {
-
     private Integer pk;
 
     private String authorFirstName;

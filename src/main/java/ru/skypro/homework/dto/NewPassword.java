@@ -14,7 +14,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class NewPassword {
-
     @NotNull
     @Size(min = 8, max = 16)
     private String currentPassword;

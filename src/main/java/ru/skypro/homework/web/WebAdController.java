@@ -34,7 +34,6 @@ import java.util.Map;
 @RequestMapping("/app")
 @RequiredArgsConstructor
 public class WebAdController {
-
     private final AdService adService;
     private final CommentService commentService;
     private final CurrentUserProvider currentUserProvider;

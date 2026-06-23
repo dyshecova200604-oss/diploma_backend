@@ -8,7 +8,6 @@ import ru.skypro.homework.dto.CreateOrUpdateComment;
  * Сервис работы с комментариями к объявлениям: получение, создание, редактирование, удаление.
  */
 public interface CommentService {
-
     /**
      * Возвращает все комментарии к объявлению.
      *

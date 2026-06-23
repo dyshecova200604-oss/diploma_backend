@@ -1,5 +1,4 @@
 package ru.skypro.homework.service.impl;
-
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -9,7 +8,6 @@ import ru.skypro.homework.entity.UserEntity;
 import ru.skypro.homework.mapper.UserMapper;
 import ru.skypro.homework.repository.UserRepository;
 import ru.skypro.homework.service.AuthService;
-
 /**
  * Реализация {@link AuthService}: регистрация новых пользователей и проверка
  * логина/пароля при авторизации.

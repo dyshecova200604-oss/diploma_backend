@@ -19,7 +19,6 @@ import ru.skypro.homework.service.AuthService;
 @Controller
 @RequiredArgsConstructor
 public class WebAuthController {
-
     private final AuthService authService;
 
     /**

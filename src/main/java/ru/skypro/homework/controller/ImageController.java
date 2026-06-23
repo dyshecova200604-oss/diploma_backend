@@ -21,7 +21,6 @@ import ru.skypro.homework.service.ImageService;
 @RequiredArgsConstructor
 @CrossOrigin(value = {"http://localhost:3000", "http://localhost:3001"})
 public class ImageController {
-
     private final ImageService imageService;
 
     /**

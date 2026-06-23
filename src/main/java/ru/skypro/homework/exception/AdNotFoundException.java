@@ -1,5 +1,4 @@
 package ru.skypro.homework.exception;
-
 /**
  * Бросается, если объявление с запрошенным идентификатором не найдено.
  * Обрабатывается в {@link GlobalExceptionHandler} и преображается в HTTP 404.

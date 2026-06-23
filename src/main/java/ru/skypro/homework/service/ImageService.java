@@ -7,7 +7,6 @@ import org.springframework.web.multipart.MultipartFile;
  * на файловой системе сервера.
  */
 public interface ImageService {
-
     /**
      * Сохраняет файл картинки на диск и возвращает относительный путь к нему
      * (этот путь записывается в поле {@code image} сущности).

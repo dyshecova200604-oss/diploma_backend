@@ -19,7 +19,6 @@ import java.util.Optional;
 @Component
 @RequiredArgsConstructor
 public class CurrentUserProvider {
-
     private final UserRepository userRepository;
 
     /**

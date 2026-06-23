@@ -21,7 +21,6 @@ import ru.skypro.homework.service.CommentService;
 @RequestMapping("/app/ads/{adId}/comments")
 @RequiredArgsConstructor
 public class WebCommentController {
-
     private final CommentService commentService;
 
     @PostMapping
